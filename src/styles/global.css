@@ -3,8 +3,8 @@
 @font-face { font-family: 'Source Serif 4'; font-style: normal; font-weight: 200 900; font-display: swap; src: url('/fonts/source-serif-4-var.woff2') format('woff2'); }
 @font-face { font-family: 'Inter'; font-style: normal; font-weight: 400 700; font-display: swap; src: url('/fonts/inter-var.woff2') format('woff2'); }
 @theme {
-  --color-navy-50: #f8fafc; --color-navy-100: #f1f5f9; --color-navy-200: #e2e8f0; --color-navy-300: #cbd5e1; --color-navy-400: #94a3b8; --color-navy-500: #64748b; --color-navy-600: #475569; --color-navy-700: #334155; --color-navy-800: #1e293b; --color-navy-900: #0f172a; --color-navy-950: #020617;
-  --color-accent-50: #effbf5; --color-accent-100: #dbf5e9; --color-accent-200: #b7ebd3; --color-accent-300: #88ddb6; --color-accent-400: #58d099; --color-accent-500: #1F6E4A; --color-accent-600: #1a5e3f; --color-accent-700: #164d34; --color-accent-800: #113e29; --color-accent-900: #0e3021;
+  --color-navy-50: #f8fafc; --color-navy-100: #f1f5f9; --color-navy-200: #e2e8f0; --color-navy-300: #cbd5e1; --color-navy-400: #94a3b8; --color-navy-500: #64748b; --color-navy-600: #475569; --color-navy-700: #334155; --color-navy-800: #1e293b; --color-navy-900: #00331A; --color-navy-950: #020617;
+  --color-accent-50: #EDF5F1; --color-accent-100: #DBEBE3; --color-accent-200: #B2D4C4; --color-accent-300: #80B89C; --color-accent-400: #40946B; --color-accent-500: #00703A; --color-accent-600: #006032; --color-accent-700: #00512A; --color-accent-800: #004122; --color-accent-900: #00311A;
   --color-success: #15803d; --color-warning: #b45309; --color-error: #dc2626;
   --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
   --font-serif: 'Source Serif 4', Georgia, 'Times New Roman', serif;
@@ -125,3 +125,69 @@ p[id$="-help"]:not([role="status"]), [data-fixe], [data-actuellement], [aria-liv
 :where(form, div, fieldset):has(> .grid-rows-subgrid) { align-content: start; }
 /* Dans une grille, le cadre du formulaire s'arrête sous ses champs au lieu de s'étirer à la hauteur du résultat. */
 .grid > form:has(> .grid-rows-subgrid) { align-self: start; }
+
+/* === Charte du pays (refonte d'identité validée par l'éditeur, appliquée le 2026-11-25) ===
+   En-tête plein, bandeau héros, simulateur en carte, sections alternées, chiffres-résultats, boutons et pied
+   aux couleurs du pays ; l'échelle --color-accent-* du @theme porte la couleur forte. */
+/* bonusisee.it : charte v2 « plus forte », couleur forte #00703A, seconde #CE2B37 (rien d'appliqué) */
+/* EN-TÊTE PLEIN */
+header nav[aria-label], body > header:has(nav) { background: #00703A !important; }
+header nav[aria-label] { border-bottom: 5px solid #CE2B37 !important; }
+header nav[aria-label] :is(a, button, span, svg, summary) { color: #fff !important; }
+header nav[aria-label] button[class*="border"] { border-color: rgba(255,255,255,.6) !important; }
+header nav[aria-label] a > span > span { color: #EBAAAF !important; }
+header nav[aria-label] > div :is(a, button, summary):hover { background: rgba(255,255,255,.16) !important; }
+header nav [class~="bg-white"]:not(nav), #mobile-menu, header nav .nav-dropdown-panel { background: #fff !important; }
+header nav [class~="bg-white"]:not(nav) :is(a, button, span, svg), #mobile-menu :is(a, button, span, svg), header nav .nav-dropdown-panel :is(a, span) { color: #00331A !important; }
+header nav [class~="bg-white"]:not(nav) a:hover, #mobile-menu a:hover, header nav .nav-dropdown-panel a:hover { background: #EDF5F1 !important; }
+header nav img[src^="data:"], header nav img[src$="logo.svg"] { background: #fff; border-radius: 9px; padding: 3px; }
+/* BANDEAU HÉROS PLEINE LARGEUR (le bandeau descend de 7rem derrière le haut du simulateur) */
+main header[class^="mb-"] { border-image: linear-gradient(#00703A 0 0) fill 0 / 0 / 1.25rem 100vmax 0; margin-bottom: 0 !important; padding: 0 0 .4rem; }
+main header[class^="mb-"]:has(~ :is([data-outil], astro-island)) { border-image-outset: 1.25rem 100vmax 7rem; }
+main header[class^="mb-"] :is(h1, p, a, span, time, li) { color: #fff !important; }
+main header[class^="mb-"] h1 { letter-spacing: -0.02em; }
+main header[class^="mb-"] a { text-decoration-color: #CE2B37 !important; text-decoration-thickness: 2px; }
+main header[class^="mb-"] ~ :not([data-outil], astro-island, style, script):has(~ :is([data-outil], astro-island)) { border-image: linear-gradient(#00703A 0 0) fill 0 / 0 / 0 100vmax 7rem; margin-bottom: 0 !important; padding-bottom: .5rem; }
+main header[class^="mb-"] ~ :not([data-outil], astro-island, style, script):has(~ :is([data-outil], astro-island)):is(p), main header[class^="mb-"] ~ :not([data-outil], astro-island, style, script):has(~ :is([data-outil], astro-island)) :is(p, label, span, li, strong, a:not([class*="bg-"])) { color: #fff !important; }
+main header[class^="mb-"] ~ :is([data-outil], astro-island):not(:is([data-outil], astro-island) ~ *) :is(.rechner, astro-island > div:first-child), main header[class^="mb-"] ~ [data-outil]:not(:is([data-outil], astro-island) ~ *) > div:first-child { background: #fff !important; border-top: 6px solid #CE2B37 !important; box-shadow: 0 12px 32px rgba(0,0,0,.18); }
+/* SECTIONS ALTERNÉES */
+main section:nth-of-type(odd):not(:has(h1)) { border-image: linear-gradient(#DBEBE3 0 0) fill 0 / 0 / 0 100vmax; padding-block: 1.75rem; }
+main h1 { color: #00703A; }
+main h2, main details summary { color: #00703A; }
+main h2:not(details h2):not(summary h2) { text-decoration: underline 5px #CE2B37; text-underline-offset: 9px; text-decoration-skip-ink: none; }
+/* CHIFFRES-RÉSULTATS */
+main [data-resultat] { background: #EDF5F1 !important; border: 0 !important; border-left: 6px solid #CE2B37 !important; }
+main [data-resultat] :is([class*="text-["], [class*="text-2xl"], [class*="text-3xl"], [class*="text-4xl"]) { color: #B3202D !important; font-size: 2.4rem !important; line-height: 1.1 !important; }
+main div.bg-accent-50, main div[class~="bg-accent-50"] { background: #EDF5F1 !important; border-left: 6px solid #CE2B37 !important; }
+main table thead th { color: #00703A; border-bottom: 3px solid #CE2B37 !important; }
+main details { border-color: #B2D4C4 !important; }
+main details[open] > summary, main details > summary:hover { background: #EDF5F1; }
+/* BOUTONS ET LIENS */
+main a[class^="border-accent"], main a[class*=" border-accent"], main a[class~="bg-accent-50"], main :is(a, button)[class~="bg-accent-500"], main :is(a, button)[class~="bg-accent-600"], main :is(a, button)[class~="bg-accent-700"], main [aria-pressed="true"] { background: #CE2B37 !important; color: #FFFFFF !important; border-color: #CE2B37 !important; border-radius: 10px; }
+main a[class^="border-accent"]:hover, main a[class*=" border-accent"]:hover, main a[class~="bg-accent-50"]:hover, main :is(a, button)[class~="bg-accent-600"]:hover { background: #A9232D !important; }
+main a[class^="border-accent"] *, main a[class*=" border-accent"] *, main a[class~="bg-accent-50"] * { color: #FFFFFF !important; }
+main :is(.prose, p, li, td) a:not([class*="bg-"]):not([class*="border-accent"]) { color: #00703A; text-decoration: underline; text-decoration-color: #CE2B37; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+/* PIED DE PAGE PLEIN */
+footer { background: #00331A !important; border-top: 5px solid #CE2B37 !important; }
+footer, footer :is(h2, h3, p, li, a, span, div) { color: #E8EAF0 !important; }
+footer :is(h2, h3) { color: #fff !important; }
+footer a:hover { color: #fff !important; text-decoration: underline; }
+/* --- reprise v3 du 2026-11-25 : corrections de contraste --- */
+footer .rounded-full, footer [class*="bg-"] { background:transparent !important; border-color:rgba(255,255,255,.35) !important; }
+main :is(p,li,td,caption) a:not([class*="rounded"]):not(#z) { text-decoration-thickness:auto !important; text-underline-offset:auto !important; text-decoration-color:currentColor !important; }
+main button[aria-pressed="true"]:not(#z) { background:#CE2B37 !important; color:#FFFFFF !important; }
+main button[aria-pressed="false"]:not(#z) { background:#fff !important; color:#00331A !important; }
+body button.fixed:not(#z), body button.fixed:not(#z) * { background:#FBECED !important; color:#00331A !important; }
+body button.fixed:not(#z) { border:0 !important; border-top:4px solid #CE2B37 !important; }
+.skip-link:not(#z) { background:#00331A !important; color:#fff !important; }
+.skip-link:not(:focus) { opacity:0; }
+body :is(a,div,button,aside)[class*="fixed"][class*="bottom-"]:not(nav):not(#z), body :is(a,div,button,aside)[class*="fixed"][class*="bottom-"]:not(nav):not(#z) * { background:#FBECED !important; color:#00331A !important; }
+main table thead th:not(#z) { border-bottom-color:transparent !important; box-shadow:inset 0 -3px 0 #CE2B37; }
+main :is(p,li,td,caption,span) > a:not([class*="rounded"]):not([class*="block"]):not([class*="flex"]) { padding-block:3px; }
+header nav[aria-label] span.text-accent-500:not(#z) { color:#FFFFFF !important; }
+/* fond réel sous le bandeau (le border-image seul n'est pas vu par check-contraste) */
+main header[class^="mb-"], main header[class^="mb-"] ~ :not([data-outil], astro-island, style, script):has(~ :is([data-outil], astro-island)) { background-color:#00703A; }
+/* fil d'Ariane posé sur le bandeau (pages à propos et légales), en blanc */
+main:has(header[class^="mb-"] > h1) > div:first-child:has(> nav[aria-label]):not(:has(h1)) { background:#00703A; box-shadow:0 0 0 100vmax #00703A; clip-path:inset(-1rem -100vmax); position:relative; z-index:1; }
+main:has(header[class^="mb-"] > h1) > div:first-child:has(> nav[aria-label]):not(:has(h1)) :is(a,span,li) { color:#fff !important; }
+/* === fin de la charte du pays === */
