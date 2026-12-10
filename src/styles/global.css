@@ -150,6 +150,10 @@ main header[class^="mb-"] a { text-decoration-color: #CE2B37 !important; text-de
 main header[class^="mb-"] ~ :not([data-outil], astro-island, style, script):has(~ :is([data-outil], astro-island)) { border-image: linear-gradient(#00703A 0 0) fill 0 / 0 / 0 100vmax 7rem; margin-bottom: 0 !important; padding-bottom: .5rem; }
 main header[class^="mb-"] ~ :not([data-outil], astro-island, style, script):has(~ :is([data-outil], astro-island)):is(p), main header[class^="mb-"] ~ :not([data-outil], astro-island, style, script):has(~ :is([data-outil], astro-island)) :is(p, label, span, li, strong, a:not([class*="bg-"])) { color: #fff !important; }
 main header[class^="mb-"] ~ :is([data-outil], astro-island):not(:is([data-outil], astro-island) ~ *) :is(.rechner, astro-island > div:first-child), main header[class^="mb-"] ~ [data-outil]:not(:is([data-outil], astro-island) ~ *) > div:first-child { background: #fff !important; border-top: 6px solid #CE2B37 !important; box-shadow: 0 12px 32px rgba(0,0,0,.18); }
+/* La carte passe au-dessus du vert : l'intro .clamp est positionnée, donc peinte après les blocs statiques. */
+main header[class^="mb-"] ~ :is([data-outil], astro-island) { position: relative; z-index: 1; }
+/* Section des dates de l'accueil : posée sur une bande pleine largeur, elle s'aligne sur la grille du texte. */
+main section[aria-labelledby="segna"] { padding-inline: 0 !important; }
 /* SECTIONS ALTERNÉES */
 main section:nth-of-type(odd):not(:has(h1)) { border-image: linear-gradient(#DBEBE3 0 0) fill 0 / 0 / 0 100vmax; padding-block: 1.75rem; }
 main h1 { color: #00703A; }

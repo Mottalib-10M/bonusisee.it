@@ -1,0 +1,11 @@
+[
+  {"page": "/it/legge-di-bilancio-2027/", "chiffre": "Misure famiglia della legge di bilancio 2027 (bonus mamme 100 €, fondo nuovi nati, congedo 80 %, voucher autonomi) : params-2026.json > ddl2027, stato « ddl »", "source": "Legge di bilancio 2027, Gazzetta Ufficiale", "relireLe": "2027-01-02"},
+  {"page": "/en/2027-budget-families/", "chiffre": "Same 2027 budget family measures (ddl2027)", "source": "Legge di bilancio 2027, Gazzetta Ufficiale", "relireLe": "2027-01-02"},
+  {"page": "/it/bonus-mamme/", "chiffre": "Bonus mamme 2027 (100 €/mese, pagamento trimestrale)", "source": "Legge di bilancio 2027 + circolare INPS", "relireLe": "2027-01-02"},
+  {"page": "/en/working-mothers-bonus/", "chiffre": "Working-mother bonus 2027 (100 €/month)", "source": "Legge di bilancio 2027 + circolare INPS", "relireLe": "2027-01-02"},
+  {"page": "/it/", "chiffre": "Simulatore : riga « Bonus mamme 2027 (proposta di legge) 1.200 € »", "source": "Legge di bilancio 2027, Gazzetta Ufficiale", "relireLe": "2027-01-02"},
+  {"page": "/it/assegno-unico-2027/", "chiffre": "Soglie ISEE e importi assegno unico 2027 (rivalutazione ISTAT)", "source": "Circolare INPS importi 2027 (fine gennaio)", "relireLe": "2027-02-05"},
+  {"page": "/en/child-allowance-2027/", "chiffre": "2027 child allowance ISEE thresholds and amounts", "source": "Circolare INPS importi 2027 (fine gennaio)", "relireLe": "2027-02-05"},
+  {"page": "/it/carta-acquisti/", "chiffre": "Soglie ISEE e reddito carta acquisti 2027", "source": "MEF, aggiornamento ISTAT dal 1° gennaio 2027", "relireLe": "2027-01-15"},
+  {"page": "/en/shopping-card/", "chiffre": "2027 shopping card ISEE and income thresholds", "source": "MEF, aggiornamento ISTAT dal 1° gennaio 2027", "relireLe": "2027-01-15"}
+]

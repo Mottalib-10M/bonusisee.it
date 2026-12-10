@@ -12,7 +12,8 @@ export const YEAR = 2026;
 export const SITE_FOUNDED = '2026';
 /** Une locale par langue (RECETTE §4) : virgule décimale en italien, point en anglais. */
 export const LOCALE_BY_LANG: Record<string, string> = { it: 'it-IT', en: 'en-GB' };
-export const LAST_UPDATED = '2026-11-13';
+// Date tirée de git par scripts/date-maj.mjs (prebuild), MASTERFACTORY IV.8.2.
+export { date as LAST_UPDATED } from './date-maj.json';
 export const AUTHOR_NAME = 'Radif Partners';
 export const AUTHOR_ROLE: Record<string, string> = {"it": "Editore di strumenti indipendenti su ISEE, assegno unico e bonus per le famiglie: stima dell'ISEE, importo dell'assegno, bonus a cui si ha diritto e calendrario 2026-2027", "en": "Publisher of independent tools on Italy's ISEE, the universal child allowance and family bonuses: ISEE estimate, allowance amount, eligible bonuses and the 2026-2027 calendar"};
 export const AUTHOR_DESC: Record<string, string> = {"it": "Radif Partners legge il DPCM n. 159 del 2013, il decreto legislativo n. 230 del 2021, la legge n. 199 del 2025, il disegno di legge di bilancio 2027 e le schede dell'INPS, del MEF e di ARERA, e ne ricava strumenti che girano interamente nel browser: stima indicativa dell'ISEE, importo dell'assegno unico, bonus nido, nuovi nati e mamme, carta acquisti. Radif Partners non è l'INPS, non è un CAF e non presenta domande per conto di nessuno.", "en": "Radif Partners reads Italian Decree 159/2013, Legislative Decree 230/2021, Law 199/2025, the 2027 budget bill and the guidance of INPS, the Ministry of Economy and ARERA, and turns them into tools that run entirely in your browser: an indicative ISEE estimate, the universal child allowance, the nursery, newborn and working-mother bonuses and the shopping card. It is not INPS or a CAF and files no application for anyone."};
