@@ -1,6 +1,6 @@
 import { defineGuide } from '../../lib/guide-types';
 
-const fam = { isee: 20000, minori: 2, under1: 0, tra1e3: 0, maggiorenni: 0, entrambiLavorano: false, madreUnder21: false };
+const fam = { isee: 18000, minori: 2, under1: 0, tra1e3: 0, maggiorenni: 0, entrambiLavorano: false, madreUnder21: false };
 
 export default defineGuide({
   id: 'assegno-unico-2027',
@@ -25,7 +25,7 @@ export default defineGuide({
       { q: 'Devo rifare la domanda di assegno unico nel 2027?', a: 'No. La domanda presentata negli anni precedenti resta attiva, salvo revoca o decadenza. Va aggiornata solo se cambia qualcosa: nasce un figlio, un figlio compie 18 o 21 anni, cambia l’IBAN o la situazione dei genitori. Va invece rinnovato ogni anno l’ISEE, perché la DSU scade il 31 dicembre.' },
       { q: 'Cosa succede se presento l’ISEE a luglio 2027?', a: `L’assegno torna pieno dal mese successivo alla presentazione della DSU, ma i mesi da marzo a giugno restano pagati con gli importi minimi. Il limite del ${h.date(h.P.date.auu_arretrati_entro)} vale solo per gli arretrati: con una DSU entro quella data l’INPS ricalcola l’assegno da marzo e paga le differenze.` },
       { q: 'Gli importi dell’assegno unico 2027 sono già noti?', a: 'No. Soglie e importi si rivalutano ogni anno con la variazione dell’indice dei prezzi calcolata dall’ISTAT, e l’INPS li pubblica di norma tra gennaio e febbraio. Il simulatore usa quelli del 2026, che restano un riferimento prudente: con la rivalutazione gli importi del 2027 saranno di poco superiori.' },
-      { q: 'Il disegno di legge di bilancio 2027 cambia l’assegno unico?', a: 'Il testo presentato in Parlamento non modifica gli importi né le soglie dell’assegno unico. Le misure per le famiglie del DDL riguardano il bonus mamme, un fondo per i nati dal 2027, il congedo parentale e un contributo per i servizi all’infanzia dei genitori lavoratori autonomi. Fino al voto finale il testo può ancora cambiare.' },
+      { q: 'Il disegno di legge di bilancio 2027 cambia l’assegno unico?', a: 'Il testo presentato in Parlamento non modifica gli importi né le soglie dell’assegno unico. Le misure per le famiglie del DDL (il disegno di legge, cioè la proposta non ancora votata) riguardano il bonus mamme, un fondo per i nati dal 2027, il congedo parentale e un contributo per i servizi all’infanzia dei genitori lavoratori autonomi. Fino al voto finale il testo può ancora cambiare.' },
     ],
     body: (h) => {
       const righe = [2, 4, 6, 7, 9, 12].map((m: number) => { const r = h.M.rinnovoAuu(fam, m); return [['', 'gennaio', 'febbraio', 'marzo', 'aprile', 'maggio', 'giugno', 'luglio', 'agosto', 'settembre', 'ottobre', 'novembre', 'dicembre'][m], r.arretrati ? 'sì' : 'no', h.eur(r.perdita)]; });
@@ -33,7 +33,7 @@ export default defineGuide({
 <p>L’${h.src('dlgs230', 'articolo 1 del decreto legislativo n. 230 del 2021')} definisce l’assegno come beneficio mensile per il periodo da marzo a febbraio. I pagamenti di gennaio e febbraio 2027 restano legati all’ISEE del 2026; quello di marzo è il primo dell’annualità nuova. La ${h.src('inpsAuu', 'scheda INPS')} spiega che, senza un ISEE valido, l’assegno viene pagato con gli importi minimi e che le differenze si recuperano con una DSU presentata entro il 30 giugno.</p>
 ${h.table(['DSU presentata a', 'Arretrati da marzo', 'Perdita stimata'], righe, `Famiglia con due figli minorenni e ISEE di ${h.eur(fam.isee)}: quanto si perde rinnovando tardi`, ['l', 'l', 'r'])}
 <h2>Cosa fare tra dicembre 2026 e giugno 2027</h2>
-<p>La DSU 2027 si può presentare dal ${h.date(h.P.date.dsu_2027_dal)}: online con la precompilata o tramite un CAF. Non serve toccare la domanda di assegno unico: l’INPS aggancia da solo il nuovo ISEE. Conviene controllare nel fascicolo previdenziale che l’importo di marzo o aprile sia quello pieno. Il ${h.a('isee-2027', 'calendario ISEE 2027')} raccoglie tutte le date utili.</p>
+<p>La DSU 2027 si può presentare dal ${h.date(h.P.date.dsu_2027_dal)}: online con la DSU precompilata, già riempita in parte dall’INPS, o tramite un CAF. Non serve toccare la domanda di assegno unico: l’INPS aggancia da solo il nuovo ISEE. Conviene controllare nel fascicolo previdenziale, l’area personale del sito INPS con i pagamenti, che l’importo di marzo o aprile sia quello pieno. Il ${h.a('isee-2027', 'calendario ISEE 2027')} raccoglie tutte le date utili.</p>
 <h2>E il disegno di legge di bilancio 2027?</h2>
 <p>Il ${h.src('ddl2027', 'DDL di bilancio 2027')} è ancora all’esame del Parlamento e non tocca l’assegno unico. Le novità per le famiglie riguardano altre misure, raccolte nella pagina sulla ${h.a('legge-di-bilancio-2027', 'manovra 2027 per le famiglie')}.</p>`;
     },

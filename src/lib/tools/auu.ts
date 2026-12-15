@@ -1,11 +1,12 @@
 /** Importo mensile dell'assegno unico 2026 (D.Lgs. 230/2021 art. 4, soglie INPS 2026). `confronto` : con e senza ISEE. */
 import { T, eur, eur2, campiIsee, iseeDi, type L } from '../minis/_kit';
 import { auu } from '../engine/index';
+import { P } from '../engine/params';
 import { campiFigli, auuInput, rigaLavoratori } from './_figli';
 import type { ToolSpec } from '../tool-types';
 export default (l: L, opts?: Record<string, unknown>): ToolSpec => ({
   exemple: (v) => (v.hai === 1 ? T(l, `Esempio: ${v.minori} figli minorenni, ISEE di ${eur(v.isee, l)}`, `Example: ${v.minori} children under 18, ISEE of ${eur(v.isee, l)}`) : T(l, `Esempio: ${v.minori} figli minorenni, nessun ISEE`, `Example: ${v.minori} children under 18, no ISEE`)),
-  inputs: [...campiIsee(l, opts?.isee ? Number(opts.isee) : 25000).map((i) => (i.id === 'hai' && opts?.senza ? { ...i, def: 0 } : i)), ...campiFigli(l)],
+  inputs: [...campiIsee(l, opts?.isee ? Number(opts.isee) : 18000).map((i) => (i.id === 'hai' && opts?.senza ? { ...i, def: 0 } : i)), ...campiFigli(l)],
   run: (v) => {
     const i = iseeDi(v);
     const r = auu(auuInput(v, i));
@@ -30,7 +31,7 @@ export default (l: L, opts?: Record<string, unknown>): ToolSpec => ({
       alert: i === null && r.mensile > 0 ? T(l, `Con un ISEE basso prenderesti fino a ${eur2(auu(auuInput(v, 0)).mensile - min.mensile, l)} in più al mese.`, `With a low ISEE you could get up to ${eur2(auu(auuInput(v, 0)).mensile - min.mensile, l)} more a month.`) : undefined,
       rows,
       // Pas de tableau ici (testeurs naïfs du 2026-11-14) : la page en a déjà un, plus complet, juste en dessous.
-      note: T(l, 'Estremi 203,8 € e 58,3 € confermati da INPS; valori intermedi e maggiorazioni stimati con la rivalutazione 2026. Fa fede l’importo INPS.', 'The €203.80 and €58.30 end points are confirmed by INPS; values in between and supplements are estimated with the 2026 revaluation. The INPS amount prevails.'),
+      note: T(l, `Il massimo (${eur2(P.auu.minore_max, l)}) e il minimo (${eur2(P.auu.minore_min, l)}) per figlio sono quelli dell’INPS; gli importi intermedi e le maggiorazioni sono stimati. Conta l’importo che paga l’INPS.`, 'The €203.80 and €58.30 end points are confirmed by INPS; values in between and supplements are estimated with the 2026 revaluation. The INPS amount prevails.'),
     };
   },
 });

@@ -12,11 +12,11 @@ export default defineGuide({
   it: {
     slug: 'bonus-mamme',
     nav: 'Bonus mamme',
-    card: '60 euro per ogni mese di lavoro nel 2026, domanda entro il 31 dicembre; 100 euro dal 2027 se il DDL passa.',
+    card: '60 euro per ogni mese di lavoro nel 2026, domanda entro il 31 dicembre; 100 euro dal 2027 se la proposta di legge passa.',
     title: 'Bonus mamme 2026: 60 euro al mese, domanda e requisiti',
     description: 'Bonus mamme 2026: 60 euro per ogni mese di lavoro alle madri con almeno due figli e reddito fino a 40.000 euro, domanda entro il 31 dicembre. Dal 2027 100 euro.',
     h1: 'Bonus mamme 2026: quanto spetta e entro quando chiederlo',
-    intro: 'Il bonus mamme 2026 vale 60 euro per ogni mese di lavoro e va chiesto all’INPS entro il 31 dicembre: il simulatore calcola l’importo e mostra quanto cambierebbe nel 2027 con il DDL di bilancio.',
+    intro: 'Il bonus mamme 2026 vale 60 euro per ogni mese di lavoro e va chiesto all’INPS entro il 31 dicembre: il simulatore calcola l’importo e mostra quanto cambierebbe nel 2027 con la proposta di legge di bilancio (DDL, non ancora votata). Servono almeno due figli e un reddito da lavoro fino a 40.000 euro.',
     resume: (h) => {
       const M = h.P.mamme2026;
       const a = h.M.mamme(es, 2026);
@@ -31,12 +31,20 @@ export default defineGuide({
     ],
     body: (h) => {
       const M = h.P.mamme2026;
-      const righe = [[2, 4], [2, 9], [3, 12], [4, 17]].map(([f, e]: number[]) => { const a = h.M.mamme({ ...es, figli: f, etaPiuPiccolo: e }, 2026); const b = h.M.mamme({ ...es, figli: f, etaPiuPiccolo: e, cdi: true }, 2027); return [`${f} figli, il più piccolo di ${e} anni`, h.eur(a.totale), h.eur(b.totale)]; });
+      // Testeurs naïfs du 2026-11-14 (tour 2) : quatre lignes identiques (720 € / 1.200 €) ; ici des cas qui changent le résultat.
+      const casi: Array<[string, typeof es]> = [
+        ['2 figli, il più piccolo di 4 anni, 12 mesi di lavoro', es],
+        ['2 figli, 6 mesi di lavoro', { ...es, mesi: 6 }],
+        ['2 figli, il più piccolo di 11 anni', { ...es, etaPiuPiccolo: 11 }],
+        ['3 figli, contratto a tempo indeterminato', { ...es, figli: 3, cdi: true }],
+        [`2 figli, reddito da lavoro di ${h.eur(45000)}`, { ...es, reddito: 45000 }],
+      ];
+      const righe = casi.map(([t, c]) => [t, h.eur(h.M.mamme(c, 2026).totale), h.eur(h.M.mamme(c, 2027).totale)]);
       return `<h2>Bonus mamme 2026: chi ne ha diritto</h2>
 <p>La ${h.src('inpsMamme', 'scheda INPS del nuovo bonus mamme')}, con la circolare n. 106 del 16 ottobre 2026, attua il comma 207 della ${h.src('l199', 'legge n. 199 del 2025')}. Servono almeno due figli, un rapporto di lavoro dipendente o un’attività autonoma con iscrizione previdenziale, escluso il lavoro domestico, e un reddito da lavoro fino a ${h.eur(M.reddito_max)}. Il bonus è esente da imposte e non conta per l’ISEE.</p>
-${h.table(['Famiglia (12 mesi di lavoro)', 'Bonus 2026', '2027 secondo il DDL, con contratto a tempo indeterminato'], righe, 'Bonus mamme 2026 per legge e 2027 secondo il disegno di legge di bilancio, non ancora votato', ['l', 'r', 'r'])}
+${h.table(['Famiglia', 'Bonus 2026', '2027, se la proposta di legge passa così'], righe, 'Bonus mamme 2026 per legge e 2027 secondo il disegno di legge di bilancio, non ancora votato', ['l', 'r', 'r'])}
 <h2>Bonus mamme: domanda e pagamento</h2>
-<p>La domanda si presenta sul sito INPS con SPID, CIE o CNS, tramite il Contact Center o un patronato, entro il ${h.date(M.domanda_entro)}. Le mensilità maturate da gennaio a novembre sono pagate in un’unica soluzione a dicembre; chi matura il diritto a dicembre ha tempo fino al ${h.date(M.domanda_entro_se_dicembre)}. Il ${h.a('isee-2027', 'calendario ISEE 2027')} permette di salvare la scadenza nel telefono.</p>
+<p>La domanda si presenta sul sito INPS con SPID, carta d’identità elettronica (CIE) o tessera sanitaria con chip (CNS), tramite il Contact Center o un patronato, entro il ${h.date(M.domanda_entro)}. Le mensilità maturate da gennaio a novembre sono pagate in un’unica soluzione a dicembre; chi matura il diritto a dicembre ha tempo fino al ${h.date(M.domanda_entro_se_dicembre)}. Il ${h.a('isee-2027', 'calendario ISEE 2027')} permette di salvare la scadenza nel telefono.</p>
 <h2>Il bonus mamme nel DDL di bilancio 2027</h2>
 <p>L’articolo 57 del ${h.src('ddl2027', 'DDL di bilancio 2027')} porta l’importo a ${h.eur(h.P.ddl2027.mamme_mensile)} al mese con pagamento trimestrale e include le madri con contratto a tempo indeterminato. Sono cifre di un testo in discussione: le altre misure sono nella pagina sulla ${h.a('legge-di-bilancio-2027', 'manovra 2027 per le famiglie')}.</p>`;
     },
@@ -48,7 +56,7 @@ ${h.table(['Famiglia (12 mesi di lavoro)', 'Bonus 2026', '2027 secondo il DDL, c
     title: 'Bonus mamme 2026: €60 a month, who qualifies and deadline',
     description: 'Bonus mamme 2026: €60 for each month worked for mothers of two or more with earned income up to €40,000, claim from INPS by 31 December. €100 from 2027.',
     h1: 'Bonus mamme 2026: how much and the deadline to claim it',
-    intro: 'The bonus mamme 2026 is worth €60 for each month worked and must be claimed from INPS by 31 December: the calculator works out the amount and shows how it would change in 2027 under the budget bill.',
+    intro: 'The bonus mamme 2026 is worth €60 for each month worked and must be claimed from INPS by 31 December: the calculator works out the amount and shows how it would change in 2027 under the budget bill. You need at least two children and earned income up to €40,000.',
     resume: (h) => {
       const M = h.P.mamme2026;
       const a = h.M.mamme(es, 2026);
@@ -63,10 +71,17 @@ ${h.table(['Famiglia (12 mesi di lavoro)', 'Bonus 2026', '2027 secondo il DDL, c
     ],
     body: (h) => {
       const M = h.P.mamme2026;
-      const righe = [[2, 4], [2, 9], [3, 12], [4, 17]].map(([f, e]: number[]) => { const a = h.M.mamme({ ...es, figli: f, etaPiuPiccolo: e }, 2026); const b = h.M.mamme({ ...es, figli: f, etaPiuPiccolo: e, cdi: true }, 2027); return [`${f} children, youngest aged ${e}`, h.eur(a.totale), h.eur(b.totale)]; });
+      const casi: Array<[string, typeof es]> = [
+        ['2 children, youngest aged 4, 12 months worked', es],
+        ['2 children, 6 months worked', { ...es, mesi: 6 }],
+        ['2 children, youngest aged 11', { ...es, etaPiuPiccolo: 11 }],
+        ['3 children, permanent contract', { ...es, figli: 3, cdi: true }],
+        [`2 children, earned income of ${h.eur(45000)}`, { ...es, reddito: 45000 }],
+      ];
+      const righe = casi.map(([t, c]) => [t, h.eur(h.M.mamme(c, 2026).totale), h.eur(h.M.mamme(c, 2027).totale)]);
       return `<h2>Bonus mamme 2026: who qualifies</h2>
 <p>The ${h.src('inpsMamme', 'INPS page on the new working-mothers bonus')}, with circular 106 of 16 October 2026, implements paragraph 207 of ${h.src('l199', 'Law 199 of 2025')}. You need at least two children, an employment relationship or self-employment with social-security registration, excluding domestic work, and earned income up to ${h.eur(M.reddito_max)}. The bonus is tax-free and does not count for the ISEE.</p>
-${h.table(['Family (12 months worked)', '2026 bonus', '2027 under the bill, permanent contract'], righe, 'Working-mothers bonus: 2026 under the law and 2027 under the budget bill, not yet voted', ['l', 'r', 'r'])}
+${h.table(['Family', '2026 bonus', '2027, if the bill passes as is'], righe, 'Working-mothers bonus: 2026 under the law and 2027 under the budget bill, not yet voted', ['l', 'r', 'r'])}
 <h2>Bonus mamme: claim and payment</h2>
 <p>Claim on the INPS website with SPID, CIE or CNS, through the contact centre or a patronato, by ${h.date(M.domanda_entro)}. Months accrued from January to November are paid in one sum in December; those who qualify in December have until ${h.date(M.domanda_entro_se_dicembre)}. The ${h.a('isee-2027', '2027 ISEE calendar')} lets you save the deadline to your phone.</p>
 <h2>The bonus mamme in the 2027 budget bill</h2>

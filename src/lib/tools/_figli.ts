@@ -18,5 +18,5 @@ export const auuInput = (v: Record<string, number>, isee: number | null) => ({ i
 export const rigaLavoratori = (l: L, v: Record<string, number>, isee: number | null): [string, string] | null => {
   if (v.lavorano === 1 || isee === null) return null;
   const plus = auu(auuInput({ ...v, lavorano: 1 }, isee)).lavoratori;
-  return plus > 0 ? [T(l, 'Non compreso: se lavorano entrambi i genitori (stima)', 'Not included: if both parents work (estimate)'), `+${eur2(plus, l)} ${T(l, 'al mese', 'a month')}`] : null;
+  return plus > 0 ? [T(l, 'In più se lavorano tutti e due i genitori (stima, non nel totale)', 'Extra if both parents work (estimate, not in the total)'), `+${eur2(plus, l)} ${T(l, 'al mese', 'a month')}`] : null;
 };

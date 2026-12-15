@@ -1,5 +1,7 @@
 /** « A cosa ho diritto » : assegno unico, nido, nuovi nati, bonus mamme, carta acquisti e ADI per una famiglia, 2026 e DDL 2027. */
-import { T, eur, yn, campiIsee, iseeDi, type L } from '../minis/_kit';
+import { T, eur, eur2, yn, campiIsee, iseeDi, type L } from '../minis/_kit';
+import { P } from '../engine/params';
+import { motivo } from './_mamme';
 import { auu, nido, nuoviNati, mamme, cartaAcquisti, adiPossibile } from '../engine/index';
 import type { ToolSpec } from '../tool-types';
 /** Età del più piccolo : 0 = nato nel 2026, 1, 2, 5 = da 3 a 9 anni, 12 = da 10 a 17 anni. */
@@ -19,7 +21,8 @@ export default (l: L): ToolSpec => ({
     { id: 'maggiorenni', label: T(l, 'Figli 18-20 anni a carico', 'Dependent children aged 18-20'), def: 0, max: 6, avance: true },
     { id: 'reddito', label: T(l, 'Reddito da lavoro della madre', 'Mother’s earned income'), def: 22000, unit: '€', max: 1000000, avance: true },
     { id: 'cdi', label: T(l, 'Madre a tempo indeterminato?', 'Mother on a permanent contract?'), def: 0, options: yn(l), avance: true },
-    { id: 'over65', label: T(l, 'Over 70 nel nucleo, con trattamenti annui fino a', 'Over-70 in the household, with annual benefits up to'), def: 0, unit: '€', max: 100000, avance: true },
+    // Libellé « Over 70 … trattamenti » incompris (testeurs naïfs du 2026-11-14, tour 2).
+    { id: 'over65', label: T(l, 'Pensione all’anno di una persona in famiglia con più di 70 anni (0 se non c’è)', 'Yearly pension of a household member over 70 (0 if none)'), def: 0, unit: '€', max: 100000, avance: true },
   ],
   run: (v) => {
     const i = iseeDi(v);
@@ -35,15 +38,27 @@ export default (l: L): ToolSpec => ({
     const aLav = v.lavorano === 1 ? null : auu({ isee: i, minori: v.minori, under1: eta === 0 && v.minori > 0 ? 1 : 0, tra1e3: (eta === 1 || eta === 2) && v.minori > 0 ? 1 : 0, maggiorenni: v.maggiorenni, entrambiLavorano: true, madreUnder21: false });
     const nidoMax = eta <= 2 && v.minori > 0 ? nido(2026 - eta, i, 1e6, 11).importo : 0;
     const tot = a.annuo + (n?.totale ?? 0) + (nn?.importo ?? 0) + mm.totale + (ca?.annuo ?? 0);
-    const no = T(l, 'no', 'no');
+    // Chaque « no » dit pourquoi, en une phrase tirée des règles déjà citées (testeurs naïfs du 2026-11-14, tour 2 :
+    // « Bonus nuovi nati: no » sans raison, contredit par l'outil des seuils plus bas).
+    const no = (it: string, en: string) => T(l, `no: ${it}`, `no: ${en}`);
+    const senzaIsee = no('serve un ISEE', 'an ISEE is needed');
+    const nessunFiglio = no('nessun figlio minorenne', 'no child under 18');
+    const nidoNo = v.minori <= 0 ? nessunFiglio : no('spetta per i bambini fino a 3 anni che vanno al nido', 'only for children up to 3 who attend a nursery');
+    const nnNo = v.minori <= 0 ? nessunFiglio
+      : eta !== 0 ? no(`va chiesto entro ${P.nuovi_nati.giorni_domanda} giorni dalla nascita, e il più piccolo non è nato nel 2026`, `it must be claimed within ${P.nuovi_nati.giorni_domanda} days of the birth, and the youngest was not born in 2026`)
+        : i === null ? senzaIsee : no(`ISEE sopra ${eur(P.nuovi_nati.soglia, l)}`, `ISEE above ${eur(P.nuovi_nati.soglia, l)}`);
+    const caNo = !ca ? no('serve un figlio sotto i 3 anni o una persona con più di 65 anni', 'a child under 3 or someone over 65 is needed')
+      : !ca.iseeOk ? (i === null ? senzaIsee : no(`ISEE sopra ${eur2(P.carta_acquisti.isee_max, l)}`, `ISEE above ${eur2(P.carta_acquisti.isee_max, l)}`))
+        : no('pensione sopra il limite', 'pension above the limit');
+    const adiNo = i === null ? senzaIsee : no(`ISEE sopra ${eur(P.adi.isee_max, l)}`, `ISEE above ${eur(P.adi.isee_max, l)}`);
     const rows: Array<[string, string] | [string, string, boolean]> = [
       [T(l, 'Assegno unico (12 mesi)', 'Child allowance (12 months)'), eur(a.annuo, l)],
-      ...(aLav && aLav.lavoratori > 0 ? [[T(l, 'Non compreso: se lavorano entrambi i genitori (stima)', 'Not included: if both parents work (estimate)'), `+${eur(aLav.lavoratori * 12, l)}`] as [string, string]] : []),
-      [T(l, 'Bonus asilo nido', 'Nursery bonus'), n ? eur(n.totale, l) : eta <= 2 ? T(l, `fino a ${eur(nidoMax, l)} se va al nido: scrivi la retta negli altri dati`, `up to ${eur(nidoMax, l)} if at nursery: enter the fee in the other details`) : no],
-      [T(l, 'Bonus nuovi nati (una volta)', 'Newborn bonus (one-off)'), nn ? eur(nn.importo, l) : no],
-      [T(l, 'Bonus mamme 2026', 'Working-mothers bonus 2026'), eur(mm.totale, l)],
-      [T(l, 'Carta acquisti', 'Shopping card'), ca ? eur(ca.annuo, l) : no],
-      [T(l, 'Assegno di inclusione', 'Inclusion allowance'), adi ? T(l, 'da verificare', 'worth checking') : no],
+      ...(aLav && aLav.lavoratori > 0 ? [[T(l, 'In più se lavorano tutti e due i genitori (stima, non nel totale)', 'Extra if both parents work (estimate, not in the total)'), `+${eur(aLav.lavoratori * 12, l)}`] as [string, string]] : []),
+      [T(l, 'Bonus asilo nido', 'Nursery bonus'), n ? eur(n.totale, l) : eta <= 2 && v.minori > 0 ? T(l, `fino a ${eur(nidoMax, l)} se va al nido: scrivi la retta negli altri dati`, `up to ${eur(nidoMax, l)} if at nursery: enter the fee in the other details`) : nidoNo],
+      [T(l, 'Bonus nuovi nati (una volta sola)', 'Newborn bonus (one-off)'), nn && nn.importo > 0 ? eur(nn.importo, l) : nnNo],
+      [T(l, 'Bonus mamme 2026', 'Working-mothers bonus 2026'), mm.spetta ? eur(mm.totale, l) : no(motivo(l, mm.motivi[0]), motivo(l, mm.motivi[0]))],
+      [T(l, 'Carta acquisti', 'Shopping card'), ca && ca.annuo > 0 ? eur(ca.annuo, l) : caNo],
+      [T(l, 'Assegno di inclusione', 'Inclusion allowance'), adi ? T(l, 'da verificare', 'worth checking') : adiNo],
       [T(l, 'Bonus mamme 2027 (proposta di legge, non ancora approvata; fuori dal totale)', 'Working-mothers bonus 2027 (bill, not yet passed; not in the total)'), eur(m27.totale, l), true],
     ];
     return {

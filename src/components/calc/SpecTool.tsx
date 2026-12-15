@@ -85,7 +85,7 @@ export default function SpecTool({ kind, lang, id, opts, methodHref }: Props) {
       {out.ics && out.ics.length > 0 && (
         <button type="button" onClick={() => downloadIcs(out.ics!, lang === 'en' ? 'italy-isee-bonus-dates.ics' : 'scadenze-isee-bonus.ics')}
           className="mt-3 inline-flex h-11 items-center rounded-lg border border-navy-300 bg-white px-4 text-sm font-semibold text-navy-800 hover:bg-navy-50">
-          {lang === 'en' ? 'Add these dates to my calendar (.ics)' : 'Aggiungi queste date al calendario (.ics)'}
+          {lang === 'en' ? 'Save these dates in my phone calendar' : 'Salva queste date nel calendario del telefono'}
         </button>
       )}
       <MethodLink href={methodHref} lang={lang} />

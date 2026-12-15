@@ -5,12 +5,12 @@ import { P } from '../engine/params';
 import type { ToolSpec } from '../tool-types';
 const pad = (n: number) => String(n).padStart(2, '0');
 export default (l: L): ToolSpec => ({
-  exemple: T(l, 'Esempio: bimbo nato il 15 ottobre 2026, ISEE di 25.000 €', 'Example: baby born on 15 October 2026, ISEE of €25,000'),
+  exemple: T(l, 'Esempio: bimbo nato il 15 ottobre 2026, ISEE di 18.000 €', 'Example: baby born on 15 October 2026, ISEE of €18,000'),
   inputs: [
     { id: 'giorno', label: T(l, 'Giorno di nascita', 'Day of birth'), def: 15, max: 31 },
     { id: 'mese', label: T(l, 'Mese di nascita', 'Month of birth'), def: 10, options: MESI(l) },
     { id: 'anno', label: T(l, 'Anno di nascita', 'Year of birth'), def: 2026, options: ['2025', '2026', '2027'].map((x) => ({ value: x, label: x })) },
-    ...campiIsee(l, 25000, T(l, 'ISEE per le prestazioni familiari (senza AUU)', 'ISEE for family benefits (without the allowance)')),
+    ...campiIsee(l, 18000, T(l, 'ISEE per i figli (sull’attestazione: «per le prestazioni familiari»)', 'ISEE for children (on the certificate: “per le prestazioni familiari”)')),
   ],
   run: (v) => {
     const g = Math.min(Math.max(1, Math.round(v.giorno)), new Date(Date.UTC(v.anno, v.mese, 0)).getUTCDate());

@@ -63,8 +63,10 @@ export function Head({ label, value, sub }: { label: string; value: string; sub?
 export function Rows({ rows }: { rows: Array<[string, string] | [string, string, boolean]> }) {
   return (
     <table className="mt-4 w-full text-sm"><tbody className="divide-y divide-navy-200">
-      {rows.map(([l, v, strong]) => (
-        <tr key={l} className={strong ? 'font-semibold' : ''}><td className="py-1.5 pr-3 text-navy-700">{l}</td><td className="tabular-nums py-1.5 text-right text-navy-900">{v}</td></tr>
+      {/* Une réponse en mots (« no: ISEE sopra 10.140 € ») passe sous son libellé, comme dans MiniSim (testeurs naïfs du 2026-11-14, tour 2). */}
+      {rows.map(([l, v, strong]) => (v.length > 12 && /\p{L}{3}/u.test(v)
+        ? <tr key={l} className={strong ? 'font-semibold' : ''}><td colSpan={2} className="py-1.5 text-navy-700">{l}<span className="block font-medium text-navy-900">{v}</span></td></tr>
+        : <tr key={l} className={strong ? 'font-semibold' : ''}><td className="py-1.5 pr-3 text-navy-700">{l}</td><td className="tabular-nums py-1.5 text-right text-navy-900">{v}</td></tr>
       ))}
     </tbody></table>
   );
